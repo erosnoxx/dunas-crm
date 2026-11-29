@@ -48,6 +48,10 @@ export default [
       route("novo", "routes/catalogo.tipos.novo.tsx"),
       route(":id", "routes/catalogo.tipos.$id.tsx"),
     ]),
+    route("servicos", "routes/servicos._index.tsx"),
+    // Estática antes de `:id`: `/servicos/novo` não vira o serviço "novo".
+    route("servicos/novo", "routes/servicos.novo.tsx"),
+    route("servicos/:id", "routes/servicos.$id.tsx"),
     route("conta/sessoes", "routes/conta.sessoes.tsx"),
     route("conta/trocar-senha", "routes/conta.trocar-senha.tsx"),
   ]),

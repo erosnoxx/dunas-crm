@@ -42,6 +42,8 @@ function renderAt(path: string, user: CurrentUser) {
         { path: "/catalogo/fabricantes", Component: () => <p>tela de fabricantes</p> },
         { path: "/catalogo/tipos/novo", Component: () => <p>tela de novo tipo</p> },
         { path: "/catalogo/modelos/novo", Component: () => <p>tela de novo modelo</p> },
+        { path: "/servicos", Component: () => <p>tela de serviços</p> },
+        { path: "/servicos/novo", Component: () => <p>tela de novo serviço</p> },
         { path: "/conta/sessoes", Component: () => <p>tela de sessões</p> },
         { path: "/conta/trocar-senha", Component: ContaTrocarSenha },
       ],
@@ -132,6 +134,7 @@ describe("barra lateral", () => {
     const order = [
       "Clientes",
       "Catálogo",
+      "Serviços",
       "Usuários",
       "Minhas sessões",
       "Trocar senha",
@@ -342,9 +345,9 @@ describe("item Catálogo", () => {
 
 describe("item Clientes", () => {
   it.each<[Role, string[]]>([
-    ["ADMINISTRATOR", ["Clientes", "Catálogo", "Usuários"]],
-    ["COMMERCIAL", ["Clientes", "Catálogo"]],
-    ["TECHNICIAN", ["Clientes", "Catálogo"]],
+    ["ADMINISTRATOR", ["Clientes", "Catálogo", "Serviços", "Usuários"]],
+    ["COMMERCIAL", ["Clientes", "Catálogo", "Serviços"]],
+    ["TECHNICIAN", ["Clientes", "Catálogo", "Serviços"]],
   ])("%s vê Clientes primeiro, na barra lateral e na inferior", async (role, names) => {
     renderAt("/catalogo", me(role))
 
@@ -382,3 +385,43 @@ describe("item Clientes", () => {
 })
 
 const findSidebar = () => screen.findByRole("navigation", { name: "Principal" })
+
+describe("item Serviços", () => {
+  it.each<Role>(["ADMINISTRATOR", "COMMERCIAL", "TECHNICIAN"])(
+    "%s vê Serviços, na barra lateral e na inferior, depois de Catálogo",
+    async (role) => {
+      renderAt("/servicos", me(role))
+
+      for (const nav of [await findSidebar(), bottomBar()]) {
+        const link = within(nav).getByRole("link", { name: "Serviços" })
+
+        expect(link).toHaveAttribute("href", "/servicos")
+        expect(link).toHaveAttribute("aria-current", "page")
+        expect(
+          within(nav)
+            .getAllByRole("link")
+            .map((item) => item.textContent)
+            .filter((text) => text === "Catálogo" || text === "Serviços"),
+        ).toEqual(["Catálogo", "Serviços"])
+      }
+    },
+  )
+
+  it("/servicos tem o título Serviços e mantém as duas barras", async () => {
+    renderAt("/servicos", me("COMMERCIAL"))
+    await findSidebar()
+
+    expect(within(screen.getByRole("banner")).getByText("Serviços")).toBeInTheDocument()
+    expect(bottomBar()).toBeInTheDocument()
+  })
+
+  it("/servicos/novo tem cabeçalho próprio: sem barra superior nem inferior", async () => {
+    renderAt("/servicos/novo", me("ADMINISTRATOR"))
+    await screen.findByText("tela de novo serviço")
+
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("navigation", { name: "Principal no celular" }),
+    ).not.toBeInTheDocument()
+  })
+})
