@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo serviço, celular, com erro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1220;color:#E8EDF5;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:24px}
+h1,p{margin:0}
+.phone{width:390px;height:844px;display:flex;flex-direction:column;background:#0B1220;overflow:hidden}
+.top{height:64px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:0 8px;background:#0F1729;border-bottom:1px solid #26324A;flex-shrink:0}
+.bk{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#E8EDF5;text-decoration:none}
+.ttl{flex:1;font-family:"Chakra Petch",system-ui,sans-serif;font-size:24px;line-height:28px;font-weight:600}
+.body{flex:1;min-height:0;overflow:hidden;padding:20px 16px;display:flex;flex-direction:column;gap:18px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl label,.lbl{font-size:13px;line-height:18px;font-weight:600}
+.in{height:48px;box-sizing:border-box;width:100%;background:#131C2E;border:1px solid #34476B;color:#E8EDF5;padding:0 12px;font:inherit;font-size:16px}
+.in.err{border-color:#FF6B6B}
+.in.n{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.pre{display:flex;align-items:center;gap:10px;font-size:16px;color:#9AA7BD}
+.err-msg{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:18px;color:#FFA3A3}
+.err-msg svg{flex-shrink:0;margin-top:1px;color:#FF6B6B}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #34476B}
+.seg a{height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#9AA7BD;text-decoration:none}
+.seg a.on{background:#1B2A44;color:#E8EDF5}
+.help{font-size:12px;line-height:16px;color:#9AA7BD}
+.act{padding:12px 16px;background:#0F1729;border-top:1px solid #26324A;flex-shrink:0}
+.btn{height:48px;width:100%;border:0;background:#FF7E00;color:#0B1220;font:600 16px "IBM Plex Sans",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+</style>
+</helmet>
+<div class="phone">
+  <header class="top">
+    <a class="bk" href="Servicos-celular.dc.html" aria-label="Voltar para Serviços">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </a>
+    <h1 class="ttl">Novo serviço</h1>
+  </header>
+
+  <form class="body" action="#">
+    <div class="fl">
+      <label for="n">Nome do serviço *</label>
+      <input id="n" class="in err" type="text" value="Visita técnica" aria-invalid="true" aria-describedby="e">
+      <p id="e" class="err-msg" role="alert">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        já existe um serviço com esse nome
+      </p>
+    </div>
+
+    <div class="fl">
+      <span class="lbl">Como o preço é definido</span>
+      <div class="seg" role="group" aria-label="Como o preço é definido">
+        <a class="on" href="#" aria-current="true">Preço único</a>
+        <a href="#">Tabela</a>
+      </div>
+      <p class="help">O preço é por execução do serviço. Escolha Tabela quando o valor muda com o equipamento; você monta as faixas na tela do serviço, depois de salvar.</p>
+    </div>
+
+    <div class="fl">
+      <label for="v">Preço *</label>
+      <div class="pre">R$<input id="v" class="in n" type="text" inputmode="decimal" value="120,00"></div>
+    </div>
+  </form>
+
+  <div class="act"><a class="btn" href="#">Salvar serviço</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
