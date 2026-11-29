@@ -38,6 +38,10 @@ type Props = {
   onRedo?: () => void
 }
 
+/** Baixa a inicial no meio da frase, mas deixa a sigla ("BTUs") como está. */
+const inSentence = (text: string) =>
+  /^[A-ZÀ-Ý][a-zà-ÿ]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text
+
 const LINK = "inline-flex min-h-11 items-center gap-1.5 text-body-sm font-semibold"
 
 /**
@@ -74,6 +78,7 @@ function PriceGroup({
           value={band}
           errors={errors?.bands?.[index]}
           readOnly={frozen}
+          legacy={stale}
           onChange={(next) =>
             update({ bands: group.bands.map((item, i) => (i === index ? next : item)) })
           }
@@ -107,7 +112,7 @@ function PriceGroup({
         <div>
           <h3 className="font-display text-xl leading-6 font-semibold">{typeName}</h3>
           <span className="text-label font-normal text-text-muted">
-            Faixas pela {characteristicName.toLowerCase()}, em {unitSymbol}
+            Faixas pela {inSentence(characteristicName)}, em {unitSymbol}
           </span>
         </div>
         {!readOnly && (
@@ -135,7 +140,7 @@ function PriceGroup({
         <StaleNotice
           oldUnit={bandUnitSymbol}
           newUnit={unitSymbol}
-          onRedo={() => onRedo?.()}
+          onRedo={readOnly || !onRedo ? undefined : onRedo}
         >
           {bands}
         </StaleNotice>
@@ -174,7 +179,7 @@ function PriceGroup({
       {!frozen && !hasOpen && lastLimit && (
         <p className="flex items-start gap-2 px-4 pb-3 text-caption font-normal text-text-muted">
           <InfoIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-          Sem faixa aberta, um {typeName.toLowerCase()} acima de {lastLimit} {unitSymbol}{" "}
+          Sem faixa aberta, um {inSentence(typeName)} acima de {lastLimit} {unitSymbol}{" "}
           fica sem preço automático.
           <span className="max-md:hidden"> O orçamento aceita o preço digitado.</span>
         </p>

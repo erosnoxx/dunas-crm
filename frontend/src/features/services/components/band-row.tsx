@@ -17,6 +17,8 @@ type Props = {
   readOnly?: boolean
   /** A faixa aberta: sem limite (campo desabilitado), só o preço, sem "Remover". */
   open?: boolean
+  /** As faixas gravadas numa unidade que o tipo já não usa (ADR-8): a legenda do celular diz "unidade antiga". */
+  legacy?: boolean
   onChange?: (value: BandValue) => void
   onRemove?: () => void
 }
@@ -34,10 +36,14 @@ function BandRow({
   errors,
   readOnly = false,
   open = false,
+  legacy = false,
   onChange,
   onRemove,
 }: Props) {
   const n = index + 1
+  const bold = (text: string | null) => (
+    <b className="font-display font-semibold tabular-nums text-text">{text}</b>
+  )
   const limitId = `band-${index}-limit`
   const priceId = `band-${index}-price`
   const limitLabel = open
@@ -48,28 +54,30 @@ function BandRow({
   return (
     <li className="flex flex-col gap-2 border-b border-line px-4 py-3 md:grid md:grid-cols-[200px_220px_220px_44px] md:items-center md:gap-3 md:py-2">
       <span className="text-label text-text-muted md:text-body-sm md:font-normal">
-        <span className="md:hidden">{open ? "Faixa aberta" : `Faixa ${n}`} · </span>
-        {fromAbove === null && !open ? (
-          <>
-            <span className="md:hidden">até o limite</span>
-            <span className="max-md:hidden">Até o limite</span>
-          </>
-        ) : (
-          <>
-            <span className="md:hidden">acima de</span>
-            <span className="max-md:hidden">Acima de</span>{" "}
-            <b className="font-display font-semibold tabular-nums text-text">
-              {fromAbove}
-            </b>
-            <span className="md:hidden"> {unitSymbol}</span>
-          </>
-        )}
+        <span className="md:hidden">
+          {open ? "Faixa aberta" : `Faixa ${n}`} ·{" "}
+          {legacy ? (
+            <>
+              {fromAbove === null ? "até" : "acima de"}{" "}
+              {bold(fromAbove ?? value.upperLimit)} {unitSymbol} (unidade antiga)
+            </>
+          ) : fromAbove === null && !open ? (
+            "até o limite"
+          ) : (
+            <>
+              acima de {bold(fromAbove)} {unitSymbol}
+            </>
+          )}
+        </span>
+        <span className="max-md:hidden">
+          {fromAbove === null && !open ? "Até o limite" : <>Acima de {bold(fromAbove)}</>}
+        </span>
       </span>
 
       <div className="grid grid-cols-2 gap-2.5 md:contents">
         <div className="flex flex-col gap-1 md:gap-0">
           <span aria-hidden="true" className="text-caption text-text-muted md:hidden">
-            {open ? "Limite" : `Limite (${unitSymbol})`}
+            {open || legacy ? "Limite" : `Limite (${unitSymbol})`}
           </span>
           <div className="flex items-center gap-2 text-label text-text-muted">
             <Input

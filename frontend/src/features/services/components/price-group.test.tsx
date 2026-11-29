@@ -34,6 +34,12 @@ describe("PriceGroup", () => {
     expect(screen.getAllByRole("listitem")[1]).toHaveTextContent(/acima de\s*5/i)
   })
 
+  it("a característica em sigla (BTUs) não perde as maiúsculas no cabeçalho", () => {
+    renderGroup({ characteristicName: "BTUs" })
+
+    expect(screen.getByText("Faixas pela BTUs, em kW")).toBeInTheDocument()
+  })
+
   it("sem faixa aberta avisa que o que passa do último limite fica sem preço automático", () => {
     renderGroup()
 
@@ -110,6 +116,18 @@ describe("PriceGroup", () => {
     await userEvent.click(screen.getByRole("button", { name: "Refazer faixas em kW" }))
 
     expect(onRedo).toHaveBeenCalled()
+  })
+
+  it("desatualizado e somente leitura (desativado) não oferece refazer", () => {
+    renderGroup({
+      stale: true,
+      readOnly: true,
+      bandUnitSymbol: "BTU/h",
+      onRedo: () => undefined,
+    })
+
+    expect(screen.getByRole("alert")).toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: /Refazer faixas/ })).toBeNull()
   })
 
   it("Remover tipo chama onRemove", async () => {

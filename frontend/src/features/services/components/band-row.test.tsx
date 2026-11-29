@@ -23,6 +23,14 @@ describe("BandRow", () => {
     expect(screen.getAllByRole("listitem")[1]).toHaveTextContent(/até o limite/i)
   })
 
+  it("faixa antiga (legacy) diz a unidade antiga na legenda do celular", () => {
+    renderRow({ legacy: true, fromAbove: "12000", unitSymbol: "BTU/h", readOnly: true })
+
+    expect(screen.getByRole("listitem")).toHaveTextContent(
+      /acima de\s*12000\s*BTU\/h \(unidade antiga\)/,
+    )
+  })
+
   it("os campos têm rótulo com o número da faixa e a unidade", () => {
     renderRow()
 

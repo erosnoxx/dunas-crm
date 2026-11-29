@@ -6,7 +6,8 @@ import { Button } from "@/shared/ui/button"
 type Props = {
   oldUnit: string
   newUnit: string
-  onRedo: () => void
+  /** Sem ela (somente leitura) a ação não aparece. */
+  onRedo?: () => void
   /** As faixas antigas, somente leitura: ficam entre o aviso e a ação (mockup 4). */
   children?: ReactNode
 }
@@ -30,11 +31,18 @@ function StaleNotice({ oldUnit, newUnit, onRedo, children }: Props) {
         </p>
       </div>
       {children}
-      <div className="px-4 py-3">
-        <Button variant="outline" size="lg" className="w-full md:w-auto" onClick={onRedo}>
-          Refazer faixas em {newUnit}
-        </Button>
-      </div>
+      {onRedo && (
+        <div className="px-4 py-3">
+          <Button
+            variant="outline"
+            size="lg"
+            className="w-full md:w-auto"
+            onClick={onRedo}
+          >
+            Refazer faixas em {newUnit}
+          </Button>
+        </div>
+      )}
     </>
   )
 }
