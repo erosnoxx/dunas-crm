@@ -13,12 +13,12 @@ import java.util.List;
  * <p>Unidade desconhecida é entrada inválida (400), e não erro de domínio: o texto ainda não é uma
  * unidade. O nome do enum é exato, sem normalizar a caixa.
  */
-final class MeasurementUnitParser {
+public final class MeasurementUnitParser {
 
     private MeasurementUnitParser() {
     }
 
-    static MeasurementUnit parse(String raw) {
+    public static MeasurementUnit parse(String raw) {
         return Arrays.stream(MeasurementUnit.values())
                 .filter(unit -> unit.name().equals(raw))
                 .findFirst()
