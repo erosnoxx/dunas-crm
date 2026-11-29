@@ -86,7 +86,8 @@ class BoundedContextRulesTest {
      */
     private static final Map<String, Set<String>> SUBDOMAIN_DEPENDENCIES = Map.of(
         "registry.catalog", Set.of(),
-        "registry.customers", Set.of("registry.catalog")
+        "registry.customers", Set.of("registry.catalog"),
+        "registry.services", Set.of("registry.catalog")
     );
 
     private static JavaClasses classes;
