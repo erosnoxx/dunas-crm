@@ -1,5 +1,6 @@
 package com.crm.registry.application.customers.usecases.commands;
 
+import com.crm.common.application.usecases.OptionalValue;
 import com.crm.common.application.exceptions.BadRequestException;
 import com.crm.common.application.exceptions.InvalidParam;
 import com.crm.registry.application.customers.schemas.AddressInput;

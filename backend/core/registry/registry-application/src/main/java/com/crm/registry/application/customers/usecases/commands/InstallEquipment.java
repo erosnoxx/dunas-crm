@@ -73,7 +73,8 @@ public class InstallEquipment {
         );
 
         if (repository.existsByModelAndSerialNumber(model.getId(), serialNumber, null))
-            throw new ConflictException("serial_number_taken", "este modelo já tem um equipamento com esse número de série");
+            throw new ConflictException("serial_number_taken",
+                    "este modelo já tem um equipamento com esse número de série");
 
         repository.save(equipment);
 
