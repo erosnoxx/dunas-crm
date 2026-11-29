@@ -33,3 +33,11 @@ Canvas com 5 telas na identidade DUNAS (tema escuro, [`tokens.json`](../../../de
 - **"Adicionar tipo de equipamento"** lista só os tipos que ainda não estão na tabela; quando todos já estão, o link some.
 - Só o tema escuro foi desenhado; o tema claro de campo segue a confirmar ([`README`](../../../design-system/README.md)).
 - **Dados de exemplo:** só os R$ 350 e R$ 450 do reparo vêm de um comprovante real. Todos os outros valores e faixas são ilustrativos. O design system DUNAS não foi instalado no canvas: os tokens foram aplicados à mão a partir do `tokens.json`, como no `02-catalog`.
+
+## Divergências aprovadas na implementação (2026-11-29)
+
+Resposta do usuário ao portão da Tarefa 1 de [`2026-11-28-services-frontend.md`](../../../plans/2026-11-28-services-frontend.md):
+
+- **Barra inferior:** o artboard 2 mostra Catálogo, Serviços e Usuários, sem Clientes. Aprovado **acrescentar "Serviços" aos itens que a casca já tem** (quatro para o Administrador: Clientes, Catálogo, Serviços, Usuários), sem remover Clientes.
+- **Segmentado "Preço único / Tabela":** componente da feature (`PricingModeToggle`), botões com `aria-pressed`, 44 px.
+- **Reaproveitados do que existe:** `Input` com a variante `size` (44 px na web, 48 px no celular), `NativeSelect`, `Checkbox` e `Page<T>` de `shared/api/page.ts`.
