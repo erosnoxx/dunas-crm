@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { ContactIcon, PackageIcon, UsersIcon } from "lucide-react"
+import { ContactIcon, PackageIcon, UsersIcon, WrenchIcon } from "lucide-react"
 import { NavLink, useLocation } from "react-router"
 
 import { CHANGE_PASSWORD_PATH } from "@/features/iam/guards"
@@ -12,7 +12,7 @@ import { BottomNav, type NavItem } from "./bottom-nav"
 
 /**
  * Itens de trabalho, na barra lateral e na inferior. Clientes vem primeiro (ADR-26), de todos os
- * papéis; Catálogo também (o Técnico só consulta, ADR-6); Usuários é só do Administrador (ADR-5).
+ * papéis; Catálogo e Serviços também (o Técnico só consulta, ADR-6); Usuários é só do Administrador (ADR-5).
  */
 const NAV_ITEMS: NavItem[] = [
   {
@@ -25,6 +25,12 @@ const NAV_ITEMS: NavItem[] = [
     to: "/catalogo",
     label: "Catálogo",
     icon: PackageIcon,
+    roles: ["ADMINISTRATOR", "COMMERCIAL", "TECHNICIAN"],
+  },
+  {
+    to: "/servicos",
+    label: "Serviços",
+    icon: WrenchIcon,
     roles: ["ADMINISTRATOR", "COMMERCIAL", "TECHNICIAN"],
   },
   { to: "/usuarios", label: "Usuários", icon: UsersIcon, roles: ["ADMINISTRATOR"] },
@@ -46,7 +52,7 @@ const OWN_HEADER = [CHANGE_PASSWORD_PATH, "/conta/sessoes"]
 
 /**
  * O mesmo, por prefixo, com a barra final: `/usuarios/:id` e `/usuarios/convidar`, o modelo
- * (`/catalogo/modelos/novo` e `:id`) e os formulários de fabricante e tipo. A barra final deixa
+ * (`/catalogo/modelos/novo` e `:id`), os formulários de fabricante e tipo e o serviço (`/servicos/novo` e `:id`). A barra final deixa
  * as listas (`/catalogo/fabricantes`, `/catalogo/tipos`) com as barras da casca.
  */
 const OWN_HEADER_PREFIXES = [
@@ -55,6 +61,7 @@ const OWN_HEADER_PREFIXES = [
   "/catalogo/modelos/",
   "/catalogo/fabricantes/",
   "/catalogo/tipos/",
+  "/servicos/",
 ]
 
 const titleOf = (pathname: string) =>
