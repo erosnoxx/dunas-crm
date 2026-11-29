@@ -1,0 +1,23 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-28T12:00:00Z" },
+  "title": "Catálogo de serviços (04-services): mockup",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 820, "title": "1. Serviços, web" },
+    "Servicos-celular.dc.html": { "x": 1360, "y": 0, "w": 390, "h": 844, "title": "2. Serviços, celular" },
+    "Novo-servico-celular.dc.html": { "x": 1830, "y": 0, "w": 390, "h": 844, "title": "5. Novo serviço, celular, com erro" },
+    "Servico-web.dc.html": { "x": 0, "y": 940, "w": 1280, "h": 1000, "title": "3. Serviço, web (tabela de faixas)" },
+    "Servico-celular.dc.html": { "x": 1360, "y": 964, "w": 390, "h": 1180, "title": "4. Serviço, celular (tabela desatualizada)" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Servicos-celular.dc.html",
+    "Novo-servico-celular.dc.html",
+    "Servico-web.dc.html",
+    "Servico-celular.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}
