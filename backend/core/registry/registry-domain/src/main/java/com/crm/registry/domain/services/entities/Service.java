@@ -101,7 +101,11 @@ public class Service extends AggregateRoot {
      * Preço de uma execução para um equipamento. A unidade atual da característica do tipo entra
      * por parâmetro, nunca por consulta. Vazio quando não há preço automático; o chamador decide.
      */
-    public Optional<ServicePrice> priceFor(UUID typeId, MeasurementUnit currentUnit, CharacteristicAmount amount) {
+    public Optional<ServicePrice> priceFor(
+            UUID typeId,
+            MeasurementUnit currentUnit,
+            CharacteristicAmount amount
+    ) {
         return switch (pricing) {
             case FlatPricing flat -> Optional.of(flat.price());
             case TablePricing table -> table.groups().stream()
