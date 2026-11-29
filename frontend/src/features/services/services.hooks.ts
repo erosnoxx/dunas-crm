@@ -26,7 +26,9 @@ export function useService(id: string) {
   })
 }
 
-function useServiceMutation<TInput>(mutationFn: (input: TInput) => Promise<unknown>) {
+function useServiceMutation<TInput, TResult>(
+  mutationFn: (input: TInput) => Promise<TResult>,
+) {
   const client = useQueryClient()
 
   return useMutation({

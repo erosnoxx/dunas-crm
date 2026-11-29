@@ -26,6 +26,8 @@ function PricingModeToggle({ value, onChange, disabled }: Props) {
           key={option.value}
           type="button"
           aria-pressed={value === option.value}
+          // O texto curto do celular está contido no nome completo (rótulo no nome acessível).
+          aria-label={option.label}
           disabled={disabled}
           onClick={() => onChange(option.value)}
           className={cn(
