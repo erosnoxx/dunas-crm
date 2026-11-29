@@ -6,7 +6,7 @@ import com.crm.registry.application.customers.contracts.repositories.InstalledEq
 import com.crm.registry.application.customers.criteria.InstalledEquipmentCriteria;
 import com.crm.registry.domain.customers.entities.InstalledEquipment;
 import com.crm.registry.domain.customers.vos.SerialNumber;
-import com.crm.registry.infrastructure.catalog.repositories.UniqueConstraint;
+import com.crm.common.infrastructure.persistence.repositories.UniqueConstraint;
 import com.crm.registry.infrastructure.customers.mappers.InstalledEquipmentMapper;
 import com.crm.registry.infrastructure.customers.persistence.entities.InstalledEquipmentEntity;
 import com.crm.registry.infrastructure.customers.persistence.jpa.InstalledEquipmentJpaRepository;

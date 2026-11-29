@@ -1,12 +1,11 @@
-package com.crm.registry.application.customers.usecases.commands;
+package com.crm.common.application.usecases;
 
-import com.crm.common.domain.exceptions.ValidationException;
-import com.crm.registry.domain.customers.vos.CustomerName;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @DisplayName("OptionalValue")
 class OptionalValueTest {
@@ -14,18 +13,25 @@ class OptionalValueTest {
     @Test
     @DisplayName("nulo é ausente")
     void nullIsAbsent() {
-        assertThat(OptionalValue.of(null, CustomerName::of)).isNull();
+        assertNull(OptionalValue.of(null, String::toUpperCase));
     }
 
     @Test
-    @DisplayName("texto passa pelo VO")
-    void textGoesThroughTheValueObject() {
-        assertThat(OptionalValue.of("Solar Sul", CustomerName::of)).isEqualTo(CustomerName.of("Solar Sul"));
+    @DisplayName("texto passa pela fábrica")
+    void textGoesThroughTheFactory() {
+        assertEquals("AB", OptionalValue.of("ab", String::toUpperCase));
     }
 
     @Test
-    @DisplayName("texto em branco vira erro de validação do VO")
-    void blankIsRejectedByTheValueObject() {
-        assertThatThrownBy(() -> OptionalValue.of("  ", CustomerName::of)).isInstanceOf(ValidationException.class);
+    @DisplayName("texto em branco também passa pela fábrica, que decide se rejeita")
+    void blankIsNotSkipped() {
+        assertThrows(IllegalArgumentException.class, () -> OptionalValue.of("  ", OptionalValueTest::rejectBlank));
+    }
+
+    private static String rejectBlank(String value) {
+        if (value.isBlank())
+            throw new IllegalArgumentException("blank");
+
+        return value;
     }
 }

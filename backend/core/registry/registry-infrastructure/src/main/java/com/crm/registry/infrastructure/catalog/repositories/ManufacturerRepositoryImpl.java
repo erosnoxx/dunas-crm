@@ -1,5 +1,6 @@
 package com.crm.registry.infrastructure.catalog.repositories;
 
+import com.crm.common.infrastructure.persistence.repositories.UniqueConstraint;
 import com.crm.common.application.exceptions.ConflictException;
 import com.crm.common.infrastructure.persistence.repositories.RepositoryImpl;
 import com.crm.registry.application.catalog.criteria.ManufacturerCriteria;

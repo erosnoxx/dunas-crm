@@ -5,7 +5,7 @@ import com.crm.common.infrastructure.persistence.repositories.RepositoryImpl;
 import com.crm.registry.application.customers.contracts.repositories.CustomerRepository;
 import com.crm.registry.application.customers.criteria.CustomerCriteria;
 import com.crm.registry.domain.customers.entities.Customer;
-import com.crm.registry.infrastructure.catalog.repositories.UniqueConstraint;
+import com.crm.common.infrastructure.persistence.repositories.UniqueConstraint;
 import com.crm.registry.infrastructure.customers.mappers.CustomerMapper;
 import com.crm.registry.infrastructure.customers.persistence.entities.CustomerEntity;
 import com.crm.registry.infrastructure.customers.persistence.jpa.CustomerJpaRepository;

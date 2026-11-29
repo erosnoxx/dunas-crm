@@ -1,4 +1,4 @@
-package com.crm.registry.application.customers.usecases.commands;
+package com.crm.common.application.usecases;
 
 import java.util.function.Function;
 

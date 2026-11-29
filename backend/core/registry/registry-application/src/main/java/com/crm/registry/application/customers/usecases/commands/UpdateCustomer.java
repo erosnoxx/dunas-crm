@@ -1,5 +1,6 @@
 package com.crm.registry.application.customers.usecases.commands;
 
+import com.crm.common.application.usecases.OptionalValue;
 import com.crm.common.application.annotations.UseCase;
 import com.crm.common.application.exceptions.NotFoundException;
 import com.crm.registry.application.customers.CustomerAccess;

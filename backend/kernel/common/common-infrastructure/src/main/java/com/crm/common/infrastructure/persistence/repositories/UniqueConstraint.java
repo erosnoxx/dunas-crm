@@ -1,4 +1,4 @@
-package com.crm.registry.infrastructure.catalog.repositories;
+package com.crm.common.infrastructure.persistence.repositories;
 
 import org.hibernate.exception.ConstraintViolationException;
 
