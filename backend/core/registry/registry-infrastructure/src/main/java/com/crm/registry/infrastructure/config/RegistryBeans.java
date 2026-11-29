@@ -65,6 +65,18 @@ import com.crm.registry.application.customers.contracts.services.ZipCodeLookupSe
 import com.crm.registry.application.customers.usecases.queries.FindAddressByZipCode;
 import com.crm.registry.application.customers.usecases.queries.GetCustomer;
 import com.crm.registry.application.customers.usecases.queries.ListCustomers;
+import com.crm.registry.application.services.contracts.readers.ServiceReader;
+import com.crm.registry.application.services.contracts.repositories.ServiceRepository;
+import com.crm.registry.application.services.usecases.commands.DeactivateService;
+import com.crm.registry.application.services.usecases.commands.ReactivateService;
+import com.crm.registry.application.services.usecases.commands.RegisterService;
+import com.crm.registry.application.services.usecases.commands.UpdateService;
+import com.crm.registry.application.services.usecases.queries.GetService;
+import com.crm.registry.application.services.usecases.queries.ListServices;
+import com.crm.registry.infrastructure.services.mappers.ServiceMapper;
+import com.crm.registry.infrastructure.services.persistence.jpa.ServiceJpaRepository;
+import com.crm.registry.infrastructure.services.readers.ServiceReaderImpl;
+import com.crm.registry.infrastructure.services.repositories.ServiceRepositoryImpl;
 import jakarta.persistence.EntityManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -409,6 +421,67 @@ public class RegistryBeans {
     @Bean
     public FindAddressByZipCode findAddressByZipCode(ZipCodeLookupService zipCodeLookupService) {
         return new FindAddressByZipCode(zipCodeLookupService);
+    }
+
+    // --- serviços: persistência, leitura e use cases ------------------------------------------
+
+    @Bean
+    public ServiceMapper serviceMapper() {
+        return new ServiceMapper();
+    }
+
+    @Bean
+    public ServiceRepository serviceRepository(
+            ServiceJpaRepository jpaRepository,
+            EntityManager em,
+            ServiceMapper mapper
+    ) {
+        return new ServiceRepositoryImpl(
+                jpaRepository,
+                em,
+                mapper
+        );
+    }
+
+    @Bean
+    public ServiceReader serviceReader(EntityManager em) {
+        return new ServiceReaderImpl(em);
+    }
+
+    @Bean
+    public RegisterService registerService(
+            ServiceRepository serviceRepository,
+            EquipmentTypeRepository equipmentTypeRepository
+    ) {
+        return new RegisterService(serviceRepository, equipmentTypeRepository);
+    }
+
+    @Bean
+    public UpdateService updateService(
+            ServiceRepository serviceRepository,
+            EquipmentTypeRepository equipmentTypeRepository
+    ) {
+        return new UpdateService(serviceRepository, equipmentTypeRepository);
+    }
+
+    @Bean
+    public DeactivateService deactivateService(ServiceRepository serviceRepository) {
+        return new DeactivateService(serviceRepository);
+    }
+
+    @Bean
+    public ReactivateService reactivateService(ServiceRepository serviceRepository) {
+        return new ReactivateService(serviceRepository);
+    }
+
+    @Bean
+    public ListServices listServices(ServiceReader serviceReader) {
+        return new ListServices(serviceReader);
+    }
+
+    @Bean
+    public GetService getService(ServiceReader serviceReader) {
+        return new GetService(serviceReader);
     }
 
     // --- seed ---------------------------------------------------------------------------------

@@ -192,7 +192,98 @@ class RegistryEndToEndTest {
         assertThat(admin.get("/catalog/manufacturers?status=FOO").status()).isEqualTo(400);
     }
 
+    @Test
+    @Order(5)
+    @DisplayName("serviços: tabela por tipo, tabela desatualizada, papéis, nome repetido e ciclo de vida")
+    void servicesFlow() {
+        var admin = accounts().admin();
+        var typeId = createType(admin, "Ar-condicionado Serviço", "Capacidade", "BTU_PER_HOUR");
+
+        var created = admin.post("/services", serviceBody("Instalação", tablePricing(typeId, "BTU_PER_HOUR")));
+        var serviceId = created(created);
+
+        var detail = admin.get("/services/" + serviceId);
+
+        assertThat(detail.status()).isEqualTo(200);
+        assertThat(detail.body().get("pricingKind").asText()).isEqualTo("TABLE");
+
+        var group = detail.body().get("groups").get(0);
+
+        assertThat(group.get("typeName").asText()).isEqualTo("Ar-condicionado Serviço");
+        assertThat(group.get("unit").asText()).isEqualTo("BTU_PER_HOUR");
+        assertThat(group.get("stale").asBoolean()).isFalse();
+        assertThat(group.get("bands")).hasSize(2);
+        assertThat(group.get("openBandPrice").decimalValue()).isEqualByComparingTo("900");
+
+        var listed = admin.get("/services?text=instal").body().get("content").get(0);
+
+        assertThat(listed.get("bandCount").asInt()).isEqualTo(2);
+
+        // sem modelo, o tipo aceita trocar a unidade: a tabela fica desatualizada
+        assertThat(admin.put("/catalog/equipment-types/" + typeId, typeBody("Ar-condicionado Serviço", "Capacidade", "KILOWATT")).status())
+                .isEqualTo(204);
+        assertThat(admin.get("/services/" + serviceId).body().get("groups").get(0).get("stale").asBoolean()).isTrue();
+
+        // refazer a tabela com a unidade nova faz o aviso sumir
+        assertThat(admin.put("/services/" + serviceId, serviceBody("Instalação", tablePricing(typeId, "KILOWATT"))).status())
+                .isEqualTo(204);
+        assertThat(admin.get("/services/" + serviceId).body().get("groups").get(0).get("stale").asBoolean()).isFalse();
+
+        var technician = accounts().technician(admin, "tecnico.servicos@dunas.test");
+
+        assertThat(technician.get("/services/" + serviceId).status()).isEqualTo(200);
+        assertThat(technician.get("/services").status()).isEqualTo(200);
+        assertThat(technician.post("/services", serviceBody("Do Técnico", flatPricing("100"))).code()).isEqualTo("forbidden");
+
+        var repeated = admin.post("/services", serviceBody("INSTALAÇÃO", flatPricing("100")));
+
+        assertThat(repeated.status()).isEqualTo(409);
+        assertThat(repeated.code()).isEqualTo("service_name_taken");
+
+        assertThat(admin.post("/services/" + serviceId + "/deactivation", Map.of()).status()).isEqualTo(204);
+
+        var edited = admin.put("/services/" + serviceId, serviceBody("Instalação", flatPricing("100")));
+
+        assertThat(edited.status()).isEqualTo(422);
+        assertThat(edited.code()).isEqualTo("service_deactivated");
+        assertThat(admin.get("/services?text=instal").body().get("content")).isEmpty();
+        assertThat(admin.get("/services/" + serviceId).body().get("groups")).hasSize(1);
+
+        assertThat(admin.post("/services/" + serviceId + "/reactivation", Map.of()).status()).isEqualTo(204);
+        assertThat(admin.get("/services?text=instal").body().get("content")).hasSize(1);
+        assertThat(admin.get("/services?status=FOO").status()).isEqualTo(400);
+    }
+
     // --- apoio ---------------------------------------------------------------------------------
+
+    private static Map<String, Object> serviceBody(
+            String name,
+            Map<String, Object> pricing
+    ) {
+        return Map.of("name", name, "pricing", pricing);
+    }
+
+    private static Map<String, Object> flatPricing(String price) {
+        return Map.of("kind", "FLAT", "price", price);
+    }
+
+    private static Map<String, Object> tablePricing(
+            UUID typeId,
+            String unit
+    ) {
+        return Map.of(
+                "kind", "TABLE",
+                "groups", List.of(Map.of(
+                        "typeId", typeId,
+                        "unit", unit,
+                        "bands", List.of(
+                                Map.of("upperLimit", "12000", "price", "300"),
+                                Map.of("upperLimit", "18000", "price", "400")
+                        ),
+                        "openBandPrice", "900"
+                ))
+        );
+    }
 
     private UUID createManufacturer(
             Browser admin,
