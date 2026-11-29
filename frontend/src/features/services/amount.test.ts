@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { formatDecimal, parseDecimal } from "./amount"
+import { formatDecimal, formatPrice, parseDecimal } from "./amount"
 
 describe("parseDecimal", () => {
   it.each([
@@ -52,5 +52,15 @@ describe("formatDecimal", () => {
     ["0.125", "0,125"],
   ])("mostra %s como %s", (value, text) => {
     expect(formatDecimal(value)).toBe(text)
+  })
+})
+
+describe("formatPrice", () => {
+  it.each([
+    ["280", "280,00"],
+    ["350.5", "350,50"],
+    [150, "150,00"],
+  ])("mostra %s como %s", (value, text) => {
+    expect(formatPrice(value)).toBe(text)
   })
 })

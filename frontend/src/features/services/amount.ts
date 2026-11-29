@@ -27,3 +27,7 @@ export function formatDecimal(value: string | number): string {
 
   return trimmed.replace(".", ",")
 }
+
+/** O preço da API no campo: vírgula decimal e sempre duas casas ("280,00"), como nos mockups. */
+export const formatPrice = (value: string | number) =>
+  Number(value).toFixed(2).replace(".", ",")
